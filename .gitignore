@@ -1,0 +1,13 @@
+# Environment
+.env
+
+# Django / Python
+__pycache__/
+*.pyc
+*.pyo
+*.db
+/static/
+media/
+* __pycache__
+/migrations/
+db.sqlite3
