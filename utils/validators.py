@@ -7,7 +7,7 @@ User = get_user_model()
 
 
 def validate_only_characters(value: str):
-    """Allow only alphabets (A–Z or a–z)."""
+    """Allow only alphabets (A-Z or a-z)."""
     if not re.match(r'^[A-Za-z]+$', value):
         raise ValidationError("This field should contain only alphabetic characters.")
     return value

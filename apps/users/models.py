@@ -50,6 +50,7 @@ class UserLogs(BaseModel):
         ('registered', 'Registered'),
         ('onboard', 'Onboard'),
         ('verified', 'Verified'),
+        ('approved', 'Approved'),
         ('inactive', 'Inactive'),
     ]
 

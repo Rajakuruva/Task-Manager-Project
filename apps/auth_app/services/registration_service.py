@@ -1,7 +1,7 @@
 from django.contrib.auth.hashers import make_password
 from django.core.exceptions import ValidationError
 from dto.registration_dto import RegistrationRequestDTO, RegistrationResponseDTO
-from validators import validate_registration_data
+from validators import *
 from dao.user_dao import UserDAO
 from serializers import UserRegistrationSerializer
 
@@ -11,18 +11,19 @@ class RegistrationService:
     Handles all registration business logic.
     """
     @staticmethod
-    def register_user(request_dto: RegistrationRequestDTO) -> RegistrationResponseDTO:
+    def _registration_validations(request_dto):
         validate_registration_data(
             request_dto.first_name,
             request_dto.last_name,
             request_dto.email,
             request_dto.contact_number
         )
-
-        if UserDAO.get_by_email(request_dto.email):
-            raise ValidationError("Email already registered")
-        if UserDAO.get_by_contact(request_dto.contact_number):
-            raise ValidationError("Contact number already registered")
+        validate_user_email_existance(email=request_dto.email)
+        validate_user_contact_number_existance(contact_number=request_dto.contact_number)
+    
+    @staticmethod
+    def register_user(request_dto: RegistrationRequestDTO) -> RegistrationResponseDTO:
+        RegistrationService._registration_validations(request_dto)
 
         user_data = {
             "first_name": request_dto.first_name,

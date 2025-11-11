@@ -3,6 +3,8 @@ from typing import Optional
 from django.utils import timezone
 from apps.users.models import User, UserAccount, UserProfile, UserLogs
 from django.db import transaction
+from django.core.exceptions import ObjectDoesNotExist
+from apps.users.models import User, UserLogs
 
 
 class UserDAO:
@@ -42,3 +44,25 @@ class UserDAO:
     @staticmethod
     def log_user_status(user: User, status: str, remarks: str = "") -> UserLogs:
         return UserLogs.objects.create(user=user, status=status, timestamp=timezone.now())
+
+    @staticmethod
+    def get_user_by_id(user_id):
+        try:
+            return User.objects.get(id=user_id)
+        except ObjectDoesNotExist:
+            return None
+
+    @staticmethod
+    def mark_user_verified(user):
+        user_log = UserDAO.get_user_verification(user)
+        user_log.save(update_fields=["status", "updated_at"])
+        return user_log
+
+    @staticmethod
+    def log_verification(user):
+        UserLogs.objects.create(user=user, status="verified")
+
+    @staticmethod
+    def get_user_verification(user):
+        return UserLogs.objects.get(user=user)
+    
